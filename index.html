@@ -1,31 +1,316 @@
-<!DOCTYPE html><html lang="es">
+
+<!DOCTYPE html>
+<html lang="es">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="theme-color" content="#090711">
 <title>Xyrelo Cloud</title>
-<link rel="stylesheet" href="style.css">
-<link rel="manifest" href="manifest.json">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#090711;color:#f5f2ff;font-family:Arial,sans-serif;min-height:100vh}
+button,input,select{font:inherit}
+button{cursor:pointer}
+.layout{display:flex;min-height:100vh}
+.sidebar{width:245px;background:#100d1c;border-right:1px solid #29223b;padding:25px 16px;display:flex;flex-direction:column;gap:25px}
+.logo{font-size:25px;font-weight:900;color:#a879ff}
+.logo span{color:white}
+.small{font-size:12px;color:#9189a6;margin-top:5px}
+.nav{display:flex;flex-direction:column;gap:8px}
+.nav button{background:transparent;color:#aaa2bd;border:0;padding:13px;text-align:left;border-radius:9px}
+.nav button.active,.nav button:hover{background:#271b40;color:white}
+.main{flex:1;padding:28px;min-width:0}
+.top{display:flex;justify-content:space-between;align-items:center;gap:15px;flex-wrap:wrap}
+h1{font-size:27px}
+.muted{color:#9d95ad;font-size:13px;margin-top:7px}
+.pill{background:#251b37;color:#c5a5ff;padding:9px 13px;border-radius:20px;font-size:12px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:25px 0}
+.card,.panel{background:#141020;border:1px solid #2b2340;border-radius:13px;padding:19px}
+.card small{color:#a69db7}
+.card strong{display:block;font-size:25px;margin-top:12px}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin:25px 0 15px}
+.primary{background:#8b50ed;color:white;border:0;border-radius:9px;padding:12px 17px;font-weight:bold}
+.primary:hover{background:#a16aff}
+.secondary{background:#282139;color:white;border:1px solid #403457;padding:10px 13px;border-radius:8px}
+.danger{background:#481d31;color:#ff9bb3;border:1px solid #713047;padding:10px 13px;border-radius:8px}
+.server{background:#141020;border:1px solid #302641;border-radius:12px;padding:18px;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}
+.server.selected{border-color:#9a62f3}
+.server-name{font-weight:bold;font-size:16px}
+.server-info{font-size:12px;color:#a69db7;margin-top:7px}
+.status{font-size:12px;color:#e9c17b;margin-top:8px}
+.server-actions{display:flex;gap:8px;flex-wrap:wrap}
+.content{display:none}
+.content.active{display:block}
+.field{display:flex;flex-direction:column;gap:7px;margin:15px 0}
+.field label{font-size:13px;color:#bdb3ce}
+.field input,.field select{background:#0c0914;border:1px solid #39304c;color:white;padding:12px;border-radius:8px;width:100%}
+.modal-bg{display:none;position:fixed;inset:0;background:#000b;z-index:10;align-items:center;justify-content:center;padding:15px}
+.modal-bg.show{display:flex}
+.modal{width:100%;max-width:440px;background:#171225;border:1px solid #493765;border-radius:15px;padding:22px}
+.modal h2{margin-bottom:10px}
+.modal-buttons{display:flex;gap:10px;margin-top:20px}
+.modal-buttons button{flex:1}
+.console{background:#08070e;border:1px solid #302641;border-radius:10px;padding:15px;min-height:180px;color:#bba7e8;font-family:monospace;font-size:13px;white-space:pre-wrap;overflow-wrap:anywhere}
+.empty{color:#9c93aa;text-align:center;padding:35px;border:1px dashed #39304c;border-radius:12px}
+.notice{background:#211a30;border:1px solid #493765;border-radius:10px;padding:14px;color:#c9b9e8;font-size:13px;line-height:1.6;margin-bottom:18px}
+.footer{color:#746c83;font-size:12px;margin-top:35px}
+@media(max-width:750px){
+.layout{display:block}
+.sidebar{width:100%;padding:15px}
+.nav{flex-direction:row;overflow-x:auto}
+.nav button{white-space:nowrap}
+.main{padding:18px}
+.cards{grid-template-columns:1fr}
+}
+</style>
 </head>
 <body>
-<header>
- <div class="logo">XC</div>
- <div><h2>XYRELO CLOUD</h2><small>BEDROCK HOSTING</small></div>
-</header><main>
- <h1>Panel de control</h1>
- <p class="muted">Administra tus servidores Minecraft.</p> <section class="card">
-  <h3>Crear servidor</h3>
-  <input id="serverName" placeholder="Nombre del servidor">
-  <select id="serverVersion">
-   <option value="26.71.1">Bedrock 26.71.1</option>
-  </select>
-  <button class="purple" onclick="createServer()">+ CREAR SERVIDOR</button>
- </section> <h3>Mis servidores</h3>
- <div id="serverList"></div> <section class="card">
-  <h3>Administración</h3>
-  <button onclick="openConsole()">CONSOLA</button>
-  <button onclick="openPlayers()">JUGADORES</button>
-  <button onclick="openSettings()">CONFIGURACIÓN</button>
- </section>
-</main><script src="script.js"></script></body>
+<div class="layout">
+<aside class="sidebar">
+<div>
+<div class="logo">XYRELO<span> CLOUD</span></div>
+<div class="small">Minecraft server panel</div>
+</div>
+<div class="nav">
+<button class="active" data-page="dashboard">⌂ Inicio</button>
+<button data-page="servers">▣ Mis servidores</button>
+<button data-page="console">⌨ Consola</button>
+<button data-page="players">♙ Jugadores</button>
+<button data-page="settings">⚙ Configuración</button>
+</div>
+<div class="small">XYRELO CLOUD · VERSION 1.0</div>
+</aside>
+<main class="main">
+<header class="top">
+<div>
+<h1 id="pageTitle">Panel principal</h1>
+<p class="muted">Administra tus servidores de Minecraft.</p>
+</div>
+<div class="pill">● Panel disponible</div>
+</header>
+
+<section class="content active" id="dashboard">
+<div class="cards">
+<div class="card"><small>Total de servidores</small><strong id="totalServers">0</strong></div>
+<div class="card"><small>Servidores conectados</small><strong>0</strong></div>
+<div class="card"><small>Jugadores conectados</small><strong>0</strong></div>
+</div>
+<div class="notice"><b>Bienvenido a Xyrelo Cloud.</b><br>Este panel permite administrar tus servidores guardados. El motor real de alojamiento de Minecraft todavía no está conectado.</div>
+<div class="section-title">
+<h2>Mis servidores</h2>
+<button class="primary" onclick="openModal()">+ Crear servidor</button>
+</div>
+<div id="dashboardServers"></div>
+</section>
+
+<section class="content" id="servers">
+<div class="section-title">
+<h2>Todos mis servidores</h2>
+<button class="primary" onclick="openModal()">+ Crear servidor</button>
+</div>
+<div id="allServers"></div>
+</section>
+
+<section class="content" id="console">
+<div class="section-title"><h2>Consola</h2></div>
+<div class="notice">La consola real estará disponible cuando se conecte un motor de servidor.</div>
+<div class="console" id="consoleOutput">[XYRELO CLOUD] Panel iniciado.
+[INFO] Esperando conexión con el motor de servidor...</div>
+<br>
+<button class="secondary" onclick="clearConsole()">Limpiar consola</button>
+</section>
+
+<section class="content" id="players">
+<div class="section-title"><h2>Jugadores</h2></div>
+<div class="panel">
+<p class="muted">No hay jugadores disponibles.</p>
+<br>
+<p>Los jugadores aparecerán aquí cuando conectes un servidor real.</p>
+</div>
+</section>
+
+<section class="content" id="settings">
+<div class="section-title"><h2>Configuración</h2></div>
+<div class="panel">
+<div class="field">
+<label>Nombre del panel</label>
+<input value="Xyrelo Cloud" id="panelName">
+</div>
+<div class="field">
+<label>Idioma</label>
+<select id="language"><option>Español</option></select>
+</div>
+<button class="primary" onclick="saveSettings()">Guardar configuración</button>
+</div>
+<br>
+<div class="notice">Los datos de los servidores se guardan en el almacenamiento local de este navegador. No son servidores reales de Minecraft.</div>
+</section>
+
+<div class="footer">Xyrelo Cloud © 2026 · Panel de administración</div>
+</main>
+</div>
+
+<div class="modal-bg" id="createModal">
+<div class="modal">
+<h2>Crear servidor</h2>
+<p class="muted">Configura tu nuevo servidor.</p>
+<div class="field">
+<label>Nombre del servidor</label>
+<input id="serverName" placeholder="Mi servidor">
+</div>
+<div class="field">
+<label>Versión de Minecraft</label>
+<select id="serverVersion">
+<option value="26.71.1">26.71.1</option>
+<option value="26.13">26.13</option>
+<option value="1.21.60">1.21.60</option>
+<option value="1.21.50">1.21.50</option>
+</select>
+</div>
+<div class="field">
+<label>Máximo de jugadores</label>
+<select id="maxPlayers">
+<option>5</option><option>10</option><option>20</option><option>30</option><option>50</option>
+</select>
+</div>
+<div class="modal-buttons">
+<button class="secondary" onclick="closeModal()">Cancelar</button>
+<button class="primary" onclick="createServer()">Crear</button>
+</div>
+</div>
+</div>
+
+<script>
+let servers=[];
+let selectedServer=null;
+
+try{
+servers=JSON.parse(localStorage.getItem("xyrelo_servers"))||[];
+}catch(e){servers=[];}
+
+function saveData(){
+localStorage.setItem("xyrelo_servers",JSON.stringify(servers));
+}
+
+function openModal(){
+document.getElementById("createModal").classList.add("show");
+document.getElementById("serverName").focus();
+}
+
+function closeModal(){
+document.getElementById("createModal").classList.remove("show");
+}
+
+function createServer(){
+const name=document.getElementById("serverName").value.trim();
+const version=document.getElementById("serverVersion").value;
+const players=document.getElementById("maxPlayers").value;
+
+if(!name){
+alert("Escribe un nombre para el servidor.");
+return;
+}
+
+const server={
+id:Date.now(),
+name:name,
+version:version,
+maxPlayers:players,
+status:"Sin conectar"
+};
+
+servers.push(server);
+selectedServer=server.id;
+saveData();
+closeModal();
+document.getElementById("serverName").value="";
+renderServers();
+log("Servidor creado en el panel: "+name);
+}
+
+function deleteServer(id){
+const server=servers.find(s=>s.id===id);
+if(!server)return;
+if(!confirm("¿Eliminar el servidor "+server.name+" del panel?"))return;
+servers=servers.filter(s=>s.id!==id);
+if(selectedServer===id)selectedServer=null;
+saveData();
+renderServers();
+log("Registro eliminado: "+server.name);
+}
+
+function selectServer(id){
+selectedServer=id;
+renderServers();
+const server=servers.find(s=>s.id===id);
+if(server)log("Servidor seleccionado: "+server.name);
+}
+
+function renderServers(){
+document.getElementById("totalServers").textContent=servers.length;
+const html=servers.map(s=>`
+<div class="server ${selectedServer===s.id?'selected':''}">
+<div>
+<div class="server-name">${escapeHTML(s.name)}</div>
+<div class="server-info">Bedrock ${escapeHTML(s.version)} · Máximo ${escapeHTML(s.maxPlayers)} jugadores</div>
+<div class="status">● ${s.status}</div>
+</div>
+<div class="server-actions">
+<button class="secondary" onclick="selectServer(${s.id})">Seleccionar</button>
+<button class="danger" onclick="deleteServer(${s.id})">Eliminar</button>
+</div>
+</div>`).join("");
+
+const empty='<div class="empty">Todavía no tienes servidores.<br><br>Pulsa «Crear servidor» para comenzar.</div>';
+document.getElementById("dashboardServers").innerHTML=html||empty;
+document.getElementById("allServers").innerHTML=html||empty;
+}
+
+function escapeHTML(value){
+return String(value).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[c]);
+}
+
+function log(message){
+const output=document.getElementById("consoleOutput");
+output.textContent+="\n[INFO] "+message;
+}
+
+function clearConsole(){
+document.getElementById("consoleOutput").textContent="[XYRELO CLOUD] Consola limpiada.";
+}
+
+function saveSettings(){
+const name=document.getElementById("panelName").value.trim();
+if(!name){alert("Escribe un nombre.");return;}
+localStorage.setItem("xyrelo_panel_name",name);
+alert("Configuración guardada.");
+}
+
+function showPage(page){
+document.querySelectorAll(".content").forEach(el=>el.classList.remove("active"));
+document.getElementById(page).classList.add("active");
+document.querySelectorAll(".nav button").forEach(btn=>{
+btn.classList.toggle("active",btn.dataset.page===page);
+});
+const titles={
+dashboard:"Panel principal",
+servers:"Mis servidores",
+console:"Consola",
+players:"Jugadores",
+settings:"Configuración"
+};
+document.getElementById("pageTitle").textContent=titles[page];
+}
+
+document.querySelectorAll(".nav button").forEach(btn=>{
+btn.addEventListener("click",()=>showPage(btn.dataset.page));
+});
+
+const savedName=localStorage.getItem("xyrelo_panel_name");
+if(savedName)document.getElementById("panelName").value=savedName;
+renderServers();
+</script>
+</body>
 </html>
