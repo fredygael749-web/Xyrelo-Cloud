@@ -1,0 +1,9 @@
+<escape>{
+"name": "Xyrelo Cloud",
+"short_name": "Xyrelo",
+"start_url": "./",
+"display": "standalone",
+"background_color": "#090711",
+"theme_color": "#090711",
+"icons": []
+}</escape>
