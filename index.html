@@ -15,39 +15,23 @@
 <p class="info">Bienvenido a Xyrelo Cloud.</p>
 
 <div class="card">
-    <h3>Mi servidor</h3>
-
-    <p class="version">Minecraft Bedrock 26.71.1</p>
-
-    <p>Estado:
-        <span class="status" id="status">DETENIDO</span>
-    </p>
-
-    <p class="info">Jugadores: 0/20</p>
-
-    <button class="start" onclick="startServer()">
-        ▶ INICIAR SERVIDOR
-    </button>
-
-    <button class="stop" onclick="stopServer()">
-        ■ DETENER SERVIDOR
-    </button>
-</div>
-
-<div class="card">
     <h3>Crear servidor</h3>
-    <p class="info">Crea tu propio servidor Bedrock.</p>
+    <p class="info">Crea y administra tus servidores.</p>
 
     <button class="create" onclick="createServer()">
         + CREAR SERVIDOR
     </button>
 </div>
 
+<h3 style="margin-top:25px">Mis servidores</h3>
+
+<div id="serverList"></div>
+
 <div class="card">
     <h3>Administración</h3>
 
     <nav>
-        <button onclick="openConsole()">CONSOLa</button>
+        <button onclick="openConsole()">CONSOLA</button>
         <button onclick="openPlayers()">JUGADORES</button>
         <button onclick="openSettings()">CONFIGURACIÓN</button>
         <button onclick="openWorlds()">MUNDOS</button>
