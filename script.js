@@ -1,92 +1,93 @@
-let servers = JSON.parse(localStorage.getItem("xyrelo_servers")) || [];
+let servers = JSON.parse(localStorage.getItem("xyrelo_servers") || "[]");
 
-function saveServers() {
-localStorage.setItem("xyrelo_servers", JSON.stringify(servers));
+function save(){
+localStorage.setItem("xyrelo_servers",JSON.stringify(servers));
 }
 
-function renderServers() {
-const container = document.getElementById("serverList");
-if (!container) return;
+function render(){
+const list=document.getElementById("serverList");
+list.innerHTML="";
 
-container.innerHTML = "";
+servers.forEach((s,i)=>{
+const card=document.createElement("section");
+card.className="card";
 
-servers.forEach((server, index) => {
-    const card = document.createElement("div");
-    card.className = "card";
+const name=document.createElement("h3");
+name.textContent=s.name;
 
-    card.innerHTML = `
-        <h3>${server.name}</h3>
-        <p class="version">Minecraft Bedrock ${server.version}</p>
-        <p>Estado: <span class="status">${server.status}</span></p>
-        <button class="start" onclick="startServer(${index})">▶ INICIAR</button>
-        <button class="stop" onclick="stopServer(${index})">■ DETENER</button>
-        <button class="stop" onclick="deleteServer(${index})">ELIMINAR</button>
-    `;
+const version=document.createElement("p");
+version.textContent="Bedrock "+s.version;
 
-    container.appendChild(card);
+const status=document.createElement("p");
+status.className="status";
+status.textContent="Estado: "+s.status;
+
+const start=document.createElement("button");
+start.className="start";
+start.textContent="INICIAR";
+start.onclick=()=>startServer(i);
+
+const stop=document.createElement("button");
+stop.className="stop";
+stop.textContent="DETENER";
+stop.onclick=()=>stopServer(i);
+
+const del=document.createElement("button");
+del.textContent="ELIMINAR";
+del.onclick=()=>deleteServer(i);
+
+card.append(name,version,status,start,stop,del);
+list.appendChild(card);
 });
-
 }
 
-function createServer() {
-const name = prompt("Nombre de tu servidor:");
-if (!name || !name.trim()) return;
+function createServer(){
+const input=document.getElementById("serverName");
+const name=input.value.trim();
+const version=document.getElementById("serverVersion").value;
+
+if(!name){
+alert("Escribe un nombre.");
+return;
+}
 
 servers.push({
-    name: name.trim(),
-    version: "26.71.1",
-    status: "DETENIDO"
+id:crypto.randomUUID(),
+name,
+version,
+status:"DETENIDO"
 });
 
-saveServers();
-renderServers();
-alert("Servidor añadido a Xyrelo-Cloud.");
-
+input.value="";
+save();
+render();
 }
 
-function startServer(index) {
-if (typeof index !== "number") {
-alert("Este panel todavía no está conectado a un hosting real.");
-return;
+function startServer(i){
+alert("Este servidor aún no está conectado a un motor de hosting real.");
 }
 
-alert("Para iniciar este servidor necesitamos conectar el hosting real.");
-
+function stopServer(i){
+alert("Este servidor aún no está conectado a un motor de hosting real.");
 }
 
-function stopServer(index) {
-if (typeof index !== "number") {
-alert("Este panel todavía no está conectado a un hosting real.");
-return;
+function deleteServer(i){
+if(!confirm("¿Eliminar este registro?"))return;
+servers.splice(i,1);
+save();
+render();
 }
 
-alert("El servidor todavía no está conectado a un hosting real.");
-
+function openConsole(){
+alert("Consola pendiente de conectar al backend.");
 }
 
-function deleteServer(index) {
-if (!confirm("¿Eliminar este servidor del panel?")) return;
-
-servers.splice(index, 1);
-saveServers();
-renderServers();
-
+function openPlayers(){
+alert("Jugadores pendiente de conectar al backend.");
 }
 
-function openConsole() {
-alert("Consola próximamente.");
+function openSettings(){
+alert("Configuración pendiente de conectar al backend.");
 }
 
-function openPlayers() {
-alert("Administración de jugadores próximamente.");
-}
-
-function openSettings() {
-alert("Configuración próximamente.");
-}
-
-function openWorlds() {
-alert("Administración de mundos próximamente.");
-}
-
-document.addEventListener("DOMContentLoaded", renderServers);
+render();
