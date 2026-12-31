@@ -1,100 +1,62 @@
-<!DOCTYPE html>
-<html lang="es">
+<!DOCTYPE html><html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Xyrelo Cloud</title>
-<style>
-*{box-sizing:border-box}
-body{
- margin:0;background:#090811;color:white;
- font-family:Arial,sans-serif;
-}
-header{
- padding:22px;background:#120d20;
- border-bottom:1px solid #38204d;
- display:flex;align-items:center;gap:12px;
-}
-.logo{
- background:#762be8;padding:12px;
- border-radius:12px;font-weight:bold;
-}
-header h2{margin:0;color:#d5aaff}
-main{padding:22px;max-width:850px;margin:auto}
-.welcome{color:#aaa}
-.card{
- background:#151020;border:1px solid #38234f;
- border-radius:15px;padding:20px;margin-top:20px;
-}
-h3{margin-top:0}
-.version{color:#b78aff}
-.status{color:#ff7777;font-weight:bold}
-button{
- border:0;border-radius:10px;padding:14px;
- font-weight:bold;color:white;cursor:pointer;
-}
-.start{background:#238b51;width:100%}
-.stop{background:#a82e45;width:100%;margin-top:10px}
-.create{background:#792de0;width:100%}
-.info{color:#aaa;font-size:14px}
-nav{
- display:flex;gap:10px;flex-wrap:wrap;margin-top:20px
-}
-nav button{background:#21172e}
-</style>
-</head>
-<body>
-
-<header>
-<div class="logo">XC</div>
-<div>
-<h2>XYRELO CLOUD</h2>
-<small>BEDROCK HOSTING</small>
-</div>
-</header>
-
-<main>
-<h2>Panel de control</h2>
-<p class="welcome">Bienvenido a tu propio hosting de Minecraft.</p>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#090711">
+    <title>Xyrelo Cloud</title>
+    <link rel="stylesheet" href="style.css">
+</head><body><header>
+    <div class="logo">XC</div>
+    <div>
+        <h2>XYRELO CLOUD</h2>
+        <small>BEDROCK HOSTING</small>
+    </div>
+</header><main><h2>Panel de control</h2>
+<p class="info">Bienvenido a Xyrelo Cloud.</p>
 
 <div class="card">
-<h3>Mi servidor</h3>
-<p class="version">Minecraft Bedrock 26.71.1</p>
-<p>Estado: <span class="status" id="status">DETENIDO</span></p>
-<p class="info">Jugadores: 0/20</p>
-<button class="start" onclick="startServer()">▶ INICIAR</button>
-<button class="stop" onclick="stopServer()">■ DETENER</button>
+    <h3>Mi servidor</h3>
+
+    <p class="version">Minecraft Bedrock 26.71.1</p>
+
+    <p>Estado:
+        <span class="status" id="status">DETENIDO</span>
+    </p>
+
+    <p class="info">Jugadores: 0/20</p>
+
+    <button class="start" onclick="startServer()">
+        ▶ INICIAR SERVIDOR
+    </button>
+
+    <button class="stop" onclick="stopServer()">
+        ■ DETENER SERVIDOR
+    </button>
 </div>
 
 <div class="card">
-<h3>Crear servidor</h3>
-<p class="info">Crea un nuevo espacio para tu mundo.</p>
-<button class="create" onclick="alert('La conexión al hosting se configurará próximamente.')">+ CREAR SERVIDOR</button>
+    <h3>Crear servidor</h3>
+    <p class="info">Crea tu propio servidor Bedrock.</p>
+
+    <button class="create" onclick="createServer()">
+        + CREAR SERVIDOR
+    </button>
 </div>
 
 <div class="card">
-<h3>Administración</h3>
-<nav>
-<button onclick="alert('Consola próximamente')">Consola</button>
-<button onclick="alert('Jugadores próximamente')">Jugadores</button>
-<button onclick="alert('Configuración próximamente')">Configuración</button>
-<button onclick="alert('Mundos próximamente')">Mundos</button>
-</nav>
+    <h3>Administración</h3>
+
+    <nav>
+        <button onclick="openConsole()">CONSOLa</button>
+        <button onclick="openPlayers()">JUGADORES</button>
+        <button onclick="openSettings()">CONFIGURACIÓN</button>
+        <button onclick="openWorlds()">MUNDOS</button>
+    </nav>
 </div>
 
 <p class="info" style="text-align:center;margin-top:30px">
-XYRELO CLOUD © 2026
+    XYRELO CLOUD © 2026
 </p>
-</main>
 
-<script>
-function startServer(){
- document.getElementById("status").textContent="SOLICITUD DE INICIO";
-}
-function stopServer(){
- document.getElementById("status").textContent="DETENIDO";
-}
-</script>
-
-</body>
+</main><script src="script.js"></script></body>
 </html>
