@@ -1,46 +1,31 @@
 <!DOCTYPE html><html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#090711">
-    <title>Xyrelo Cloud</title>
-    <link rel="stylesheet" href="style.css">
-</head><body><header>
-    <div class="logo">XC</div>
-    <div>
-        <h2>XYRELO CLOUD</h2>
-        <small>BEDROCK HOSTING</small>
-    </div>
-</header><main><h2>Panel de control</h2>
-<p class="info">Bienvenido a Xyrelo Cloud.</p>
-
-<div class="card">
-    <h3>Crear servidor</h3>
-    <p class="info">Crea y administra tus servidores.</p>
-
-    <button class="create" onclick="createServer()">
-        + CREAR SERVIDOR
-    </button>
-</div>
-
-<h3 style="margin-top:25px">Mis servidores</h3>
-
-<div id="serverList"></div>
-
-<div class="card">
-    <h3>Administración</h3>
-
-    <nav>
-        <button onclick="openConsole()">CONSOLA</button>
-        <button onclick="openPlayers()">JUGADORES</button>
-        <button onclick="openSettings()">CONFIGURACIÓN</button>
-        <button onclick="openWorlds()">MUNDOS</button>
-    </nav>
-</div>
-
-<p class="info" style="text-align:center;margin-top:30px">
-    XYRELO CLOUD © 2026
-</p>
-
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090711">
+<title>Xyrelo Cloud</title>
+<link rel="stylesheet" href="style.css">
+<link rel="manifest" href="manifest.json">
+</head>
+<body>
+<header>
+ <div class="logo">XC</div>
+ <div><h2>XYRELO CLOUD</h2><small>BEDROCK HOSTING</small></div>
+</header><main>
+ <h1>Panel de control</h1>
+ <p class="muted">Administra tus servidores Minecraft.</p> <section class="card">
+  <h3>Crear servidor</h3>
+  <input id="serverName" placeholder="Nombre del servidor">
+  <select id="serverVersion">
+   <option value="26.71.1">Bedrock 26.71.1</option>
+  </select>
+  <button class="purple" onclick="createServer()">+ CREAR SERVIDOR</button>
+ </section> <h3>Mis servidores</h3>
+ <div id="serverList"></div> <section class="card">
+  <h3>Administración</h3>
+  <button onclick="openConsole()">CONSOLA</button>
+  <button onclick="openPlayers()">JUGADORES</button>
+  <button onclick="openSettings()">CONFIGURACIÓN</button>
+ </section>
 </main><script src="script.js"></script></body>
 </html>
